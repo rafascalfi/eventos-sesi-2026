@@ -504,6 +504,11 @@ body {
   color: #ffffff;
 }
 
+.badge-multimidia {
+  background: rgba(239, 68, 68, 0.85);
+  color: #ffffff;
+}
+
 /* Overlay no Hover */
 .card-overlay {
   position: absolute;

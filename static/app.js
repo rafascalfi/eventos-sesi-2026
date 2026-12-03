@@ -33,6 +33,7 @@ const el = {
   badgeDebate2A: document.getElementById('badgeDebate2A'),
   badgeDebate: document.getElementById('badgeDebate'),
   badgeTalentos: document.getElementById('badgeTalentos'),
+  badgeMultimidia: document.getElementById('badgeMultimidia'),
   
   tabBtns: document.querySelectorAll('.tab-btn'),
   searchInput: document.getElementById('searchInput'),
@@ -149,7 +150,7 @@ async function checkServerInfo() {
 
 async function loadPhotos() {
   try {
-    const endpoint = state.isCloudHost ? 'photos.json?v=6' : '/api/photos?v=6';
+    const endpoint = state.isCloudHost ? 'photos.json?v=7' : '/api/photos?v=7';
     const res = await fetch(endpoint);
     if (!res.ok) throw new Error('Falha ao carregar catálogo');
     const data = await res.json();
@@ -173,8 +174,11 @@ async function loadPhotos() {
     if (el.badgeTalentos && stats.talentos !== undefined) {
       el.badgeTalentos.textContent = stats.talentos.toLocaleString();
     }
+    if (el.badgeMultimidia && stats.multimidia !== undefined) {
+      el.badgeMultimidia.textContent = stats.multimidia.toLocaleString();
+    }
     
-    el.statsSubHeader.textContent = `${stats.total.toLocaleString()} fotos • Vôlei 1 (${stats.volei1.toLocaleString()}) • Vôlei 2 (${stats.volei2.toLocaleString()}) • Vôlei 3 (${stats.volei3.toLocaleString()}) • Debate (${(stats.debate || 0).toLocaleString()}) • Debate 2º A (${(stats.debate2a || 0).toLocaleString()}) • Debate 2º B (${(stats.debate2b || 0).toLocaleString()}) • Show de Talentos (${(stats.talentos || 0).toLocaleString()})`;
+    el.statsSubHeader.textContent = `${stats.total.toLocaleString()} fotos • Vôlei 1 (${stats.volei1.toLocaleString()}) • Vôlei 2 (${stats.volei2.toLocaleString()}) • Vôlei 3 (${stats.volei3.toLocaleString()}) • Debate (${(stats.debate || 0).toLocaleString()}) • Debate 2º A (${(stats.debate2a || 0).toLocaleString()}) • Debate 2º B (${(stats.debate2b || 0).toLocaleString()}) • Show de Talentos (${(stats.talentos || 0).toLocaleString()}) • 1ª Feira de Multimídia (${(stats.multimidia || 0).toLocaleString()})`;
     
     applyFilters();
   } catch (err) {
@@ -225,6 +229,7 @@ function getBadgeStyle(folder) {
   if (folder === 'debate') return { cls: 'badge-debate-geral', label: 'Debate', color: '#0ea5e9' };
   if (folder === 'debate2a') return { cls: 'badge-debate2a', label: 'Debate 2º A', color: '#6366f1' };
   if (folder === 'talentos') return { cls: 'badge-talentos', label: 'Show de Talentos', color: '#ec4899' };
+  if (folder === 'multimidia') return { cls: 'badge-multimidia', label: '1ª Feira de Multimídia', color: '#ef4444' };
   return { cls: 'badge-debate', label: 'Debate 2º B', color: 'var(--accent-blue)' };
 }
 
