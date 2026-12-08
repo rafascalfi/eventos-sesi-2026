@@ -150,7 +150,7 @@ async function checkServerInfo() {
 
 async function loadPhotos() {
   try {
-    const endpoint = state.isCloudHost ? 'photos.json?v=7' : '/api/photos?v=7';
+    const endpoint = state.isCloudHost ? 'photos.json?v=8' : '/api/photos?v=8';
     const res = await fetch(endpoint);
     if (!res.ok) throw new Error('Falha ao carregar catálogo');
     const data = await res.json();
